@@ -1,18 +1,256 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>DOM Manipulation</title>
-    <script src="https://cdn.tailwindcss.com"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>DOM Manipulation Project</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
 </head>
-<body>
-    <!-- p {
-  color: blue;
-  font-size: 16px;
-  padding: 8px;
-}</p> -->
-<p class="text-blue-500 text-base p-2 ">hello</p>
-    
+
+<body class="bg-gray-100 min-h-screen flex flex-col">
+
+  <!-- ================= NAVBAR ================= -->
+
+  <nav class="bg-blue-600 text-white p-4">
+
+    <div class="flex justify-between items-center">
+
+      <!-- Logo -->
+      <h1 class="text-3xl font-bold">
+        My Project
+      </h1>
+
+      <!-- Hamburger -->
+      <button id="menuBtn"
+              class="md:hidden text-3xl">
+
+        ☰
+
+      </button>
+
+      <!-- Navigation -->
+      <ul id="navMenu"
+          class="hidden md:flex gap-6 items-center">
+
+        <li>
+          <a href="#">
+            Home
+          </a>
+        </li>
+
+        <li>
+          <a href="#">
+            About
+          </a>
+        </li>
+
+        <!-- Dropdown -->
+        <li class="relative">
+
+          <button id="dropdownBtn">
+            Activities ▼
+          </button>
+
+          <ul id="dropdownMenu"
+              class="hidden absolute bg-white text-black mt-2 rounded shadow w-40">
+
+            <li class="p-2 hover:bg-gray-200">
+              Hiking
+            </li>
+
+            <li class="p-2 hover:bg-gray-200">
+              Cooking
+            </li>
+
+            <li class="p-2 hover:bg-gray-200">
+              Swimming
+            </li>
+
+          </ul>
+
+        </li>
+
+        <li>
+          <a href="#">
+            Contact
+          </a>
+        </li>
+
+      </ul>
+
+    </div>
+
+  </nav>
+
+  <!-- ================= MAIN ================= -->
+
+  <main class="flex-grow p-6">
+
+    <!-- Paragraph -->
+    <section class="mb-8">
+
+      <p id="paragraph"
+         class="text-lg mb-4">
+
+        Welcome to our activity page. Explore activities and enjoy interactive features.
+
+      </p>
+
+      <!-- Buttons -->
+      <div class="flex gap-4">
+
+        <button id="changeTextBtn"
+                class="bg-blue-500 text-white px-4 py-2 rounded">
+
+          Change Text
+
+        </button>
+
+        <button id="themeBtn"
+                class="bg-black text-white px-4 py-2 rounded">
+
+          Dark Mode
+
+        </button>
+
+      </div>
+
+    </section>
+
+    <!-- Input -->
+    <section class="mb-8">
+
+      <h2 class="text-3xl font-bold mb-4">
+        Enter Your Name
+      </h2>
+
+      <input type="text"
+             placeholder="Enter your Name"
+             class="border p-3 rounded w-full">
+
+    </section>
+
+    <!-- SEARCH SECTION -->
+    <section class="mb-10">
+
+      <h2 class="text-3xl font-bold mb-4">
+        Search Features
+      </h2>
+
+      <!-- Search -->
+      <div class="flex gap-3 mb-6">
+
+        <input type="text"
+               id="searchInput"
+               placeholder="Search something..."
+               class="border-2 border-yellow-400 p-3 rounded w-full md:w-1/3">
+
+        <button id="searchBtn"
+                class="bg-blue-500 text-white px-6 py-3 rounded">
+
+          Search
+
+        </button>
+
+      </div>
+
+      <!-- List -->
+      <ul id="searchList"
+          class="space-y-3">
+
+        <li class="bg-white p-4 rounded shadow cursor-pointer">
+          Hiking
+        </li>
+
+        <li class="bg-white p-4 rounded shadow cursor-pointer">
+          Cooking
+        </li>
+
+        <li class="bg-white p-4 rounded shadow cursor-pointer">
+          Swimming
+        </li>
+
+      </ul>
+
+    </section>
+
+    <!-- ACTIVITY DISPLAY -->
+    <section class="mb-10">
+
+      <h2 class="text-3xl font-bold mb-6">
+        Activity Preview
+      </h2>
+
+      <!-- Hiking -->
+      <div id="hikingCard"
+           class="hidden bg-white rounded shadow p-4 mb-6">
+
+        <img src="images/tr1.jpg"
+             alt="Hiking"
+             class="w-full h-72 object-cover rounded">
+
+        <h3 class="text-2xl font-bold mt-4">
+          Hiking
+        </h3>
+
+        <p class="mt-2">
+          Explore mountains and nature trails.
+        </p>
+
+      </div>
+
+      <!-- Cooking -->
+      <div id="cookingCard"
+           class="hidden bg-white rounded shadow p-4 mb-6">
+
+        <img src="images/cook1.jpeg"
+             alt="Cooking"
+             class="w-full h-72 object-cover rounded">
+
+        <h3 class="text-2xl font-bold mt-4">
+          Cooking
+        </h3>
+
+        <p class="mt-2">
+          Learn delicious recipes and cooking skills.
+        </p>
+
+      </div>
+
+      <!-- Swimming -->
+      <div id="swimmingCard"
+           class="hidden bg-white rounded shadow p-4 mb-6">
+
+        <img src="images/swim1.jpeg"
+             alt="Swimming"
+             class="w-full h-72 object-cover rounded">
+
+        <h3 class="text-2xl font-bold mt-4">
+          Swimming
+        </h3>
+
+        <p class="mt-2">
+          Enjoy exciting swimming activities.
+        </p>
+
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+
+  <footer class="bg-gray-800 text-white text-center p-4">
+
+    DOM Manipulation Project © 2026
+
+  </footer>
+
+  <script src="index.js"></script>
+
 </body>
 </html>
